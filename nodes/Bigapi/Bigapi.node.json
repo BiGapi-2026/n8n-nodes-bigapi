@@ -1,0 +1,14 @@
+{
+	"node": "n8n-nodes-bigapi.bigapi",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Utility", "Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/BiGapi-2026/n8n-nodes-bigapi?tab=readme-ov-file#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/BiGapi-2026/n8n-nodes-bigapi?tab=readme-ov-file" }
+		]
+	}
+}
