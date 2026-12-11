@@ -36,7 +36,7 @@ You need a BiGapi API key. Get one free at [bigapi.dev](https://bigapi.dev): it 
 4. Add parameters if needed, for example name `level`, value `high`. Values that are valid JSON (numbers, `true`, objects) are sent as JSON. Not sure which parameters an operation takes? Use **Find** first.
 5. The result file is in the binary field `data` (configurable in **Output Binary Field**).
 
-Operations without a file input, such as `render` (HTML or Markdown to PDF) or `qr`, work with an empty **Input Binary Fields** value.
+Operations without a file input, such as `render` (HTML or Markdown to PDF) or `qr`, simply ignore **Input Binary Fields** when the item carries no file.
 
 The node can also be used as a tool by n8n AI agents.
 

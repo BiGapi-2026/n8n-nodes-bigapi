@@ -154,10 +154,11 @@ export class Bigapi implements INodeType {
 				displayName: 'Input Binary Fields',
 				name: 'binaryFields',
 				type: 'string',
+				required: true,
 				default: 'data',
 				placeholder: 'data, data2',
 				description:
-					'Names of the binary fields to upload, separated by commas. Leave empty for operations that take no file, like render or QR code.',
+					'Names of the binary fields to upload, separated by commas. For operations without a file, like render or QR code, the fields are skipped when the item carries no such file.',
 				displayOptions: { show: { resource: ['fileOperation'], operation: ['run'] } },
 			},
 			{
@@ -197,6 +198,7 @@ export class Bigapi implements INodeType {
 				displayName: 'Output Binary Field',
 				name: 'outputField',
 				type: 'string',
+				required: true,
 				default: 'data',
 				description: 'Name of the binary field that receives a file result',
 				displayOptions: { show: { resource: ['fileOperation'], operation: ['run'] } },
@@ -343,19 +345,24 @@ export class Bigapi implements INodeType {
 					ignoreHttpStatusErrors: true,
 				};
 
-				if (binaryFields.length) {
-					if (!catalogue) {
-						const res = (await this.helpers.httpRequest({
-							method: 'GET',
-							url: `${BASE_URL}/v1/ops`,
-							json: true,
-						})) as { ops?: BigapiOp[] };
-						catalogue = res.ops ?? [];
-					}
-					const op = catalogue.find((o) => o.path === path);
-					const field = fileFieldFor(op, path);
+				if (!catalogue) {
+					const res = (await this.helpers.httpRequest({
+						method: 'GET',
+						url: `${BASE_URL}/v1/ops`,
+						json: true,
+					})) as { ops?: BigapiOp[] };
+					catalogue = res.ops ?? [];
+				}
+				const opInfo = catalogue.find((o) => o.path === path);
+				// Operations that take JSON (render, qr, chart ...) run without a file when the item has none.
+				const takesJson = String(opInfo?.input ?? '').includes('json');
+				const presentFields = binaryFields.filter((name) => items[i].binary?.[name] !== undefined);
+				const uploadFields = takesJson ? presentFields : binaryFields;
+
+				if (uploadFields.length) {
+					const field = fileFieldFor(opInfo, path);
 					const files = [];
-					for (const name of binaryFields) {
+					for (const name of uploadFields) {
 						const meta = this.helpers.assertBinaryData(i, name);
 						const data = await this.helpers.getBinaryDataBuffer(i, name);
 						files.push({
