@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-bigapi",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for bigapi.dev: 65+ file operations (PDF, OCR, Office, images, e-invoices, Markdown, C2PA) for $0.01 each, 100 free",
 	"license": "MIT",
 	"homepage": "https://bigapi.dev",
@@ -33,7 +33,11 @@
 		"prepublishOnly": "n8n-node prerelease"
 	},
 	"files": [
-		"dist"
+		"dist/**/*.js",
+		"dist/**/*.d.ts",
+		"dist/**/*.json",
+		"dist/**/*.svg",
+		"!dist/tsconfig.tsbuildinfo"
 	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,

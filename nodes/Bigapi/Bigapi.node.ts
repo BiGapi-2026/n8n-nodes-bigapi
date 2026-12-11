@@ -286,8 +286,15 @@ export class Bigapi implements INodeType {
 						url: `${BASE_URL}/v1/discover`,
 						qs: { q: query, limit },
 						json: true,
-					})) as IDataObject;
-					returnData.push({ json: res, pairedItem: { item: i } });
+					})) as IDataObject & { matches?: IDataObject[] };
+					const matches = Array.isArray(res.matches) ? res.matches : [];
+					if (!matches.length) {
+						returnData.push({ json: { query, ...res }, pairedItem: { item: i } });
+						continue;
+					}
+					matches.forEach((m, rank) => {
+						returnData.push({ json: { query, rank: rank + 1, ...m }, pairedItem: { item: i } });
+					});
 					continue;
 				}
 

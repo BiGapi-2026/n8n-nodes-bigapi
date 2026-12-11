@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Find returns one item per matching operation, best match first, so the next node can use the top result directly.
+- Credential hint: BiGapi keys start with `bigapi_`.
+- Smaller package: build info file no longer shipped.
+
 ## 0.1.0
 
 - First release: File Operation (Run, Find, Get Many) and Account (Get Balance).

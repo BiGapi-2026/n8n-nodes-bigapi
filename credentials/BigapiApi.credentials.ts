@@ -24,7 +24,7 @@ export class BigapiApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your bigapi key (starts with bigapi_live_). Get one free with 100 operations at https://bigapi.dev, no signup.',
+				'Your BiGapi key (starts with bigapi_). Get one free with 100 operations at https://bigapi.dev, no signup.',
 		},
 	];
 

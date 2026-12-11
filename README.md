@@ -17,7 +17,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 **File Operation**
 
 - **Run:** run any BiGapi operation. Pick it from the list (loaded live from bigapi.dev, so new operations show up without updating this node), pass one or more binary fields and optional parameters. A file result comes back as binary data, a data result as JSON. Cost and remaining credit are added to the output.
-- **Find:** describe a task in plain words, such as "remove customer names from a contract" or "convert png to webp", and get the matching operation with its parameters. Free, no key needed.
+- **Find:** describe a task in plain words, such as "remove customer names from a contract" or "convert png to webp", and get the matching operations with their parameters, one item per match, best first. Free, no key needed.
 - **Get Many:** list all operations with price and parameters. Free, no key needed.
 
 **Account**
@@ -26,7 +26,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Credentials
 
-You need a BiGapi API key. Get one free at [bigapi.dev](https://bigapi.dev): it comes with 100 operations and needs no signup. In n8n, create a new **BiGapi API** credential and paste the key (it starts with `bigapi_live_`).
+You need a BiGapi API key. Get one free at [bigapi.dev](https://bigapi.dev): it comes with 100 operations and needs no signup. In n8n, create a new **BiGapi API** credential and paste the key (it starts with `bigapi_`).
 
 ## Usage
 
